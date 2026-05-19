@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>2026년 5월 부동산 시장 진단 및 부산 보유자 대응 전략</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable.css">
+<style>
+  :root{
+    --cream:#ffffff;
+    --cream-card:#f3f1ea;
+    --cream-deep:#ede9dc;
+    --coral:#cc785c;
+    --coral-soft:#e8a690;
+    --coral-bg:#f5d4c5;
+    --ink:#141413;
+    --sub:#5c5a52;
+    --line:#d4cfbf;
+    --warn:#a64a32;
+    --good:#5c7a4a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{background:#e8e6df;font-family:'Pretendard Variable',Pretendard,system-ui,sans-serif;color:var(--ink);}
+  @page{size:A4;margin:0;}
+  .page{
+    width:210mm;height:297mm;
+    margin:8mm auto;
+    background:var(--cream);
+    padding:13mm 13mm 11mm;
+    position:relative;
+    box-shadow:0 2px 18px rgba(0,0,0,.08);
+    display:flex;flex-direction:column;
+    overflow:hidden;
+  }
+  @media print{
+    html,body{background:var(--cream);}
+    .page{margin:0;box-shadow:none;}
+  }
+
+  .header{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    border-bottom:2.5px solid var(--ink);
+    padding-bottom:8px;margin-bottom:11px;
+  }
+  .header .meta{font-size:10pt;color:var(--sub);letter-spacing:.02em;}
+  .header .meta b{color:var(--coral);font-weight:700;}
+  .header .tag{
+    font-size:8.5pt;font-weight:700;letter-spacing:.08em;
+    background:var(--coral);color:var(--cream);padding:4px 10px;border-radius:6px;
+  }
+
+  h1{
+    font-size:19pt;font-weight:700;letter-spacing:-0.025em;
+    line-height:1.2;margin-bottom:6px;
+  }
+  .subtitle{
+    font-size:10pt;color:var(--sub);
+    margin-bottom:11px;line-height:1.55;
+    border-left:3px solid var(--coral-soft);padding-left:10px;
+  }
+
+  .summary{
+    background:var(--cream-card);
+    border-left:5px solid var(--coral);
+    border-radius:0 12px 12px 0;
+    padding:11px 14px;
+    margin-bottom:9px;
+  }
+  .summary .head{
+    display:flex;align-items:center;gap:8px;
+    margin-bottom:6px;
+  }
+  .summary .num1{
+    background:var(--coral);color:var(--cream);
+    width:20px;height:20px;border-radius:50%;
+    font-size:9.5pt;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .summary .title{font-size:12pt;font-weight:700;letter-spacing:-0.01em;color:var(--ink);}
+  .summary .body{font-size:10.5pt;line-height:1.65;color:var(--ink);}
+  .summary b{color:var(--coral);font-weight:700;}
+  .summary .num{font-weight:700;color:var(--coral);}
+
+  .grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-bottom:10px;
+  }
+  section{
+    background:var(--cream-card);
+    border-radius:11px;
+    padding:10px 13px 11px;
+  }
+  .sec-head{
+    display:flex;align-items:center;gap:8px;
+    margin-bottom:7px;padding-bottom:5px;
+    border-bottom:1px solid var(--line);
+  }
+  .sec-num{
+    width:19px;height:19px;border-radius:50%;
+    background:var(--coral);color:var(--cream);
+    font-size:9pt;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .sec-title{font-size:11.5pt;font-weight:700;letter-spacing:-0.015em;line-height:1.25;}
+  .sec-body{font-size:10.2pt;line-height:1.6;color:var(--ink);}
+  .sec-body p{margin-bottom:7px;}
+  .sec-body p:last-child{margin-bottom:0;}
+  .sec-body b{font-weight:700;}
+  .sec-body .lead{
+    font-size:9.8pt;color:var(--sub);
+    margin-bottom:8px;padding-bottom:7px;
+    border-bottom:1px dashed var(--line);
+  }
+
+  .num{font-weight:700;color:var(--coral);}
+  .num.down{color:var(--warn);}
+  .num.up{color:var(--good);}
+  mark{
+    background:linear-gradient(transparent 60%, var(--coral-bg) 60%);
+    padding:0 2px;color:var(--ink);
+  }
+
+  .kpi-strip{
+    grid-column:1/3;
+    background:var(--cream-deep);
+    border-radius:11px;
+    padding:10px 13px 11px;
+  }
+  .kpi-head{
+    display:flex;align-items:center;gap:8px;
+    margin-bottom:7px;padding-bottom:6px;
+    border-bottom:1px solid var(--line);
+  }
+  .kpi-head .sec-title{font-size:11pt;}
+  .kpi-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+  }
+  .kpi{display:flex;flex-direction:column;gap:2px;}
+  .kpi .k{font-size:8.5pt;color:var(--sub);letter-spacing:-0.01em;}
+  .kpi .v{
+    font-size:16pt;font-weight:700;
+    color:var(--ink);letter-spacing:-0.02em;line-height:1.1;
+  }
+  .kpi .v.up{color:var(--good);}
+  .kpi .v.down{color:var(--warn);}
+  .kpi .v.coral{color:var(--coral);}
+  .kpi .v .unit{font-size:10pt;font-weight:700;}
+  .kpi .s{font-size:8.2pt;color:var(--sub);margin-top:1px;}
+
+  .strategy{
+    background:var(--cream-card);
+    border:2px solid var(--coral);
+    border-radius:11px;
+    padding:10px 13px 11px;
+    margin-bottom:8px;
+  }
+  .strategy .sec-head{border-bottom-color:var(--coral-soft);}
+  .strategy .sec-body{font-size:10.2pt;line-height:1.6;}
+  .strategy .sec-body b{color:var(--coral);}
+  .strategy .row{
+    display:grid;grid-template-columns:1fr 1fr;gap:14px;
+  }
+  .strategy .row p{margin-bottom:0;}
+
+  .conclusion{
+    background:var(--cream-card);
+    border-left:5px solid var(--coral);
+    border-radius:0 11px 11px 0;
+    padding:10px 14px;
+    display:grid;grid-template-columns:auto 1fr;gap:13px;align-items:center;
+  }
+  .conclusion .badge{
+    font-size:8.5pt;font-weight:700;letter-spacing:.14em;
+    background:var(--coral);color:var(--cream);
+    padding:5px 10px;border-radius:5px;white-space:nowrap;
+  }
+  .conclusion .text{font-size:10.2pt;line-height:1.6;color:var(--ink);}
+  .conclusion .text b{color:var(--coral);font-weight:700;}
+
+  .footer{
+    margin-top:auto;padding-top:7px;
+    border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:8pt;color:var(--sub);letter-spacing:.04em;
+  }
+  .footer .dot{color:var(--coral);}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 헤더 -->
+  <div class="header">
+    <div class="meta">동아리 자산관리 리포트 · <b>2026.05.19</b> · 작성: 편집부</div>
+    <div class="tag">MEMBERS ONLY</div>
+  </div>
+
+  <!-- 제목·부제 -->
+  <h1>'초양극화' 완화·조정 국면 — 부산 보유자의 대응 좌표</h1>
+  <div class="subtitle">5·10 다주택자 양도세 중과 유예 종료 이후, 수도권 조정과 비수도권 회복이 교차하는 변곡점. 부산 아파트 보유 동아리원을 위한 시장 진단과 자산 관리 전략.</div>
+
+  <!-- 1. 총평 -->
+  <div class="summary">
+    <div class="head">
+      <div class="num1">1</div>
+      <div class="title">시장 총평 — '초양극화' 완화와 조정·안정화 국면의 심화</div>
+    </div>
+    <div class="body">2026년 5월 현재 주택시장은 작년의 급격한 상승세를 뒤로하고 본격적인 <b>상승폭 둔화와 조정기</b>에 진입했다. 다주택자 양도세 중과 유예 종료로 매물이 시장에 풀리기 시작했고, 수도권은 가격 상승세가 크게 꺾인 반면 부산을 포함한 비수도권은 <mark>완만한 회복 기조</mark>를 유지하며 지역 간 격차가 줄어드는 '변곡점'을 지나고 있다.</div>
+  </div>
+
+  <!-- 2·3·4 그리드 -->
+  <div class="grid">
+    <section>
+      <div class="sec-head">
+        <div class="sec-num">2</div>
+        <div class="sec-title">수도권 — 핵심지 하락 전환, 관망세 확대</div>
+      </div>
+      <div class="sec-body">
+        <p class="lead">규제 압박과 매물 증가로 과열이 뚜렷하게 가라앉은 양상.</p>
+        <p><b>핵심지 하락세 지속</b> — 서울 강남구는 고가 아파트를 중심으로 <span class="num down">10주 연속 하락</span>을 기록 중이며, 경기 과천도 <span class="num down">-0.25%</span>로 하락 전환했다.</p>
+        <p><b>상승폭 축소</b> — 수도권 전체 매매가격 상승폭은 3월 <span class="num">0.61%</span>에서 4월 <span class="num down">0.40%</span>로 축소됐고, 시장 전망 지수도 <b>7개월 만에 하락 전망</b>으로 돌아섰다.</p>
+        <p><b>임대차 불안</b> — 전세 매물 부족으로 수도권 전세가격 상승폭은 오히려 <span class="num">+0.46%</span>로 확대됐고, 전세수급지수는 <mark>5년 만에 최고치</mark>다.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <div class="sec-num">3</div>
+        <div class="sec-title">부산·비수도권 — 회복세 유지, 공급 부담 완화</div>
+      </div>
+      <div class="sec-body">
+        <p class="lead">최악의 침체기를 지나 바닥을 다진 후 반등을 이어가는 흐름.</p>
+        <p><b>5개월 연속 상승</b> — 부산은 4월에도 전월 대비 <span class="num up">+0.04%</span> 상승하며 작년 말 이후의 상승 기조를 5개월째 유지하고 있다.</p>
+        <p><b>거래량 활성화</b> — 3월 전국 매매 거래량이 7.2만 건으로 <b>작년 6월 이후 최고치</b>를 기록한 가운데, 부산은 전월 대비 <span class="num up">+15%</span>의 거래량 증가를 보였다.</p>
+        <p><b>미분양 감소</b> — 부산은 2월(<span class="num down">-348호</span>)에 이어 3월(<span class="num down">-12호</span>)에도 미분양이 지속적으로 줄며 <mark>공급 부담이 완화</mark>되고 있다.</p>
+      </div>
+    </section>
+
+    <!-- 4. KPI 스트립 -->
+    <div class="kpi-strip">
+      <div class="kpi-head">
+        <div class="sec-num">4</div>
+        <div class="sec-title">핵심 지표 — 한눈에 보는 수도권·부산·임대차·금융</div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="k">부산 매매가 (4월, 전월비)</div>
+          <div class="v coral">+0.04<span class="unit">%</span></div>
+          <div class="s">5개월 연속 상승</div>
+        </div>
+        <div class="kpi">
+          <div class="k">부산 거래량 (3월, 전월비)</div>
+          <div class="v">+15<span class="unit">%</span></div>
+          <div class="s">매수심리 회복 신호</div>
+        </div>
+        <div class="kpi">
+          <div class="k">강남구 매매가 흐름</div>
+          <div class="v down">10주<span class="unit"> 하락</span></div>
+          <div class="s">고가 아파트 중심</div>
+        </div>
+        <div class="kpi">
+          <div class="k">주담대 금리</div>
+          <div class="v down">4.34<span class="unit">%</span></div>
+          <div class="s">8개월 만에 최고치</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. 전략 -->
+  <div class="strategy">
+    <div class="sec-head">
+      <div class="sec-num">5</div>
+      <div class="sec-title">부산 아파트 보유자를 위한 전략적 시사점</div>
+    </div>
+    <div class="sec-body row">
+      <p><b>완만한 회복 경로에 맞춘 보유 전략 —</b> 부산은 최악의 국면을 지났으나, 고금리와 수도권 조정세 여파로 급격한 반등보다 <mark>'작고 더딘 회복'</mark> 가능성이 높다. 수급 개선 신호(미분양 감소·거래량 증가)는 긍정적이나, 보유 아파트의 입지 경쟁력을 재점검하고 하반기 세제 개편안 시행 전까지 <b>긴 호흡의 관망</b>이 필요하다.</p>
+      <p><b>자금 계획 재점검과 유동성 확보 —</b> 주담대 금리가 <span class="num">4.34%</span>로 8개월 만에 최고치를 경신해 이자 부담이 시장의 하방 압력으로 작용 중이다. 가계 부채의 건전성을 점검하고, 하반기 예정된 <b>보유세 인상·공시가격 현실화</b>에 따른 세금 부담 증가 가능성에 대비해 유동성을 미리 확보해 둘 것을 권한다.</p>
+    </div>
+  </div>
+
+  <!-- 결론 -->
+  <div class="conclusion">
+    <div class="badge">CONCLUSION</div>
+    <div class="text">수도권의 <b>조정</b>과 비수도권의 <b>회복</b>이 교차하는 시점. 전반적 관망세가 짙어지는 가운데, <mark>지역별 수급 상황</mark>을 면밀히 살펴 신중하게 접근해야 한다. 단기 매도·매수 결정보다 하반기 세제 개편과 금리 흐름을 지켜본 뒤 움직이는 것이 합리적이다.</div>
+  </div>
+
+  <!-- 푸터 -->
+  <div class="footer">
+    <div>출처 · 국토교통부 실거래가, 한국부동산원, 금융권 통계</div>
+    <div><span class="dot">●</span> Editor's Desk · 동아리 자산관리</div>
+  </div>
+
+</div>
+</body>
+</html>

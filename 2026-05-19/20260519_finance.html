@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>2026년 5월 18일 국내외 금융시장 동향 — AI 기대감과 중동 불안의 공존</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable.css">
+<style>
+  :root{
+    --cream:#ffffff;
+    --cream-card:#f3f1ea;
+    --cream-deep:#ede9dc;
+    --coral:#cc785c;
+    --coral-soft:#e8a690;
+    --coral-bg:#f5d4c5;
+    --ink:#141413;
+    --sub:#5c5a52;
+    --line:#d4cfbf;
+    --warn:#a64a32;
+    --good:#5c7a4a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{background:#e8e6df;font-family:'Pretendard Variable',Pretendard,system-ui,sans-serif;color:var(--ink);}
+  @page{size:A4;margin:0;}
+  .page{
+    width:210mm;height:297mm;
+    margin:8mm auto;
+    background:var(--cream);
+    padding:13mm 13mm 11mm;
+    position:relative;
+    box-shadow:0 2px 18px rgba(0,0,0,.08);
+    display:flex;flex-direction:column;
+    overflow:hidden;
+  }
+  @media print{
+    html,body{background:var(--cream);}
+    .page{margin:0;box-shadow:none;}
+  }
+
+  /* 헤더 */
+  .header{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    border-bottom:2.5px solid var(--ink);
+    padding-bottom:8px;margin-bottom:11px;
+  }
+  .header .meta{font-size:10pt;color:var(--sub);letter-spacing:.02em;}
+  .header .meta b{color:var(--coral);font-weight:700;}
+  .header .tag{
+    font-size:8.5pt;font-weight:700;letter-spacing:.08em;
+    background:var(--coral);color:var(--cream);padding:4px 10px;border-radius:6px;
+  }
+
+  h1{
+    font-size:19pt;font-weight:700;letter-spacing:-0.025em;
+    line-height:1.2;margin-bottom:6px;
+  }
+  .subtitle{
+    font-size:10pt;color:var(--sub);
+    margin-bottom:11px;line-height:1.55;
+    border-left:3px solid var(--coral-soft);padding-left:10px;
+  }
+
+  /* 1. 총평 (코랄 좌측 보더 카드) */
+  .summary{
+    background:var(--cream-card);
+    border-left:5px solid var(--coral);
+    border-radius:0 12px 12px 0;
+    padding:11px 14px;
+    margin-bottom:9px;
+  }
+  .summary .head{
+    display:flex;align-items:center;gap:8px;
+    margin-bottom:6px;
+  }
+  .summary .num1{
+    background:var(--coral);color:var(--cream);
+    width:20px;height:20px;border-radius:50%;
+    font-size:9.5pt;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .summary .title{font-size:12pt;font-weight:700;letter-spacing:-0.01em;color:var(--ink);}
+  .summary .body{font-size:10.5pt;line-height:1.65;color:var(--ink);}
+  .summary b{color:var(--coral);font-weight:700;}
+  .summary .num{font-weight:700;color:var(--coral);}
+
+  /* 본문 그리드 (섹션 2·3) */
+  .grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-bottom:10px;
+  }
+  section{
+    background:var(--cream-card);
+    border-radius:11px;
+    padding:10px 13px 11px;
+  }
+  .sec-head{
+    display:flex;align-items:center;gap:8px;
+    margin-bottom:7px;padding-bottom:5px;
+    border-bottom:1px solid var(--line);
+  }
+  .sec-num{
+    width:19px;height:19px;border-radius:50%;
+    background:var(--coral);color:var(--cream);
+    font-size:9pt;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .sec-title{font-size:11.5pt;font-weight:700;letter-spacing:-0.015em;line-height:1.25;}
+  .sec-body{font-size:10.2pt;line-height:1.6;color:var(--ink);}
+  .sec-body p{margin-bottom:7px;}
+  .sec-body p:last-child{margin-bottom:0;}
+  .sec-body b{font-weight:700;}
+  .sec-body .lead{
+    font-size:9.8pt;color:var(--sub);
+    margin-bottom:8px;padding-bottom:7px;
+    border-bottom:1px dashed var(--line);
+  }
+
+  .num{font-weight:700;color:var(--coral);}
+  .num.down{color:var(--warn);}
+  .num.up{color:var(--good);}
+  mark{
+    background:linear-gradient(transparent 60%, var(--coral-bg) 60%);
+    padding:0 2px;color:var(--ink);
+  }
+
+  /* KPI 스트립 (섹션 4) */
+  .kpi-strip{
+    grid-column:1/3;
+    background:var(--cream-deep);
+    border-radius:11px;
+    padding:10px 13px 11px;
+  }
+  .kpi-head{
+    display:flex;align-items:center;gap:8px;
+    margin-bottom:7px;padding-bottom:6px;
+    border-bottom:1px solid var(--line);
+  }
+  .kpi-head .sec-title{font-size:11pt;}
+  .kpi-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+  }
+  .kpi{display:flex;flex-direction:column;gap:2px;}
+  .kpi .k{font-size:8.5pt;color:var(--sub);letter-spacing:-0.01em;}
+  .kpi .v{
+    font-size:16pt;font-weight:700;
+    color:var(--ink);letter-spacing:-0.02em;line-height:1.1;
+  }
+  .kpi .v.up{color:var(--good);}
+  .kpi .v.down{color:var(--warn);}
+  .kpi .v.coral{color:var(--coral);}
+  .kpi .v .unit{font-size:10pt;font-weight:700;}
+  .kpi .s{font-size:8.2pt;color:var(--sub);margin-top:1px;}
+
+  /* 5. 전략 (코랄 테두리 카드) */
+  .strategy{
+    background:var(--cream-card);
+    border:2px solid var(--coral);
+    border-radius:11px;
+    padding:10px 13px 11px;
+    margin-bottom:8px;
+  }
+  .strategy .sec-head{border-bottom-color:var(--coral-soft);}
+  .strategy .sec-body{font-size:10.2pt;line-height:1.6;}
+  .strategy .sec-body b{color:var(--coral);}
+  .strategy .row{
+    display:grid;grid-template-columns:1fr 1fr;gap:14px;
+  }
+  .strategy .row p{margin-bottom:0;}
+
+  /* 결론 (코랄 좌측 보더 카드) */
+  .conclusion{
+    background:var(--cream-card);
+    border-left:5px solid var(--coral);
+    border-radius:0 11px 11px 0;
+    padding:10px 14px;
+    display:grid;grid-template-columns:auto 1fr;gap:13px;align-items:center;
+  }
+  .conclusion .badge{
+    font-size:8.5pt;font-weight:700;letter-spacing:.14em;
+    background:var(--coral);color:var(--cream);
+    padding:5px 10px;border-radius:5px;white-space:nowrap;
+  }
+  .conclusion .text{font-size:10.2pt;line-height:1.6;color:var(--ink);}
+  .conclusion .text b{color:var(--coral);font-weight:700;}
+
+  /* 푸터 */
+  .footer{
+    margin-top:auto;padding-top:7px;
+    border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:8pt;color:var(--sub);letter-spacing:.04em;
+  }
+  .footer .dot{color:var(--coral);}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 헤더 -->
+  <div class="header">
+    <div class="meta">KB 5월 3주차 주간 금융시장 동향 · <b>2026.05.18</b></div>
+    <div class="tag">MARKET BRIEF</div>
+  </div>
+
+  <!-- 제목·부제 -->
+  <h1>AI가 끌고, 유가가 밀고 — 코스피 8,000 돌파 후 숨 고르기</h1>
+  <div class="subtitle">2026년 5월 18일 현재, 국내외 금융 시장은 <b>AI 산업에 대한 장밋빛 기대</b>와 <b>중동 지역의 긴장감으로 인한 불안</b>이 공존하는 다소 복잡한 흐름. 현재 시장의 주요 특징과 앞으로의 전망을 정리.</div>
+
+  <!-- 1. 총평 -->
+  <div class="summary">
+    <div class="head">
+      <div class="num1">1</div>
+      <div class="title">성장하는 AI 산업의 힘과 전쟁·물가 불안의 힘겨루기</div>
+    </div>
+    <div class="body">미국 증시는 엔비디아 등 <b>AI 관련 기업 성장 기대감</b>으로 기술주 중심 강세. 그러나 <b>미·이란 갈등 심화</b>로 유가 상승 우려가 커졌고, 4월 물가 지표도 유가 영향으로 높게 확인됐다. 국내는 <mark>코스피가 장중 한때 8,000선을 돌파</mark>하며 사상 최고치를 기록했으나 차익실현 매물로 조정 중. 우리 경제의 핵심인 반도체와 AI 산업 성장세는 여전해, 차분히 시장을 지켜볼 때다.</div>
+  </div>
+
+  <!-- 2·3·4 그리드 -->
+  <div class="grid">
+    <section>
+      <div class="sec-head">
+        <div class="sec-num">2</div>
+        <div class="sec-title">해외 시장 — "AI가 끌고, 유가가 밀고"</div>
+      </div>
+      <div class="sec-body">
+        <p class="lead">엔비디아 등 AI주 기대감이 미국 증시를 끌어올렸으나, 미·이란 갈등과 유가·금리 부담이 동시에 작용.</p>
+        <p><b>AI 기술주 강세 —</b> 엔비디아와 같은 인공지능 관련 기업들의 성장 기대감 덕분에 미국 증시는 기술주를 중심으로 강한 모습.</p>
+        <p><b>유가·금리 부담 —</b> 미·이란 갈등 심화로 기름값 상승 우려 확대. 4월 물가 지표에서 유가 상승으로 물가가 여전히 높음이 확인되며, <b>"물가 잡기 위해 금리 고수"</b> 예상에 미 국채 금리가 급등.</p>
+        <p><b>미·중 정상회담 실망 —</b> 기대를 모았던 미·중 정상회담이 <mark>제한적 합의</mark>에 그쳐 시장에 큰 선물은 없었다.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <div class="sec-num">3</div>
+        <div class="sec-title">국내 시장 — 코스피 8,000 돌파와 숨 고르기</div>
+      </div>
+      <div class="sec-body">
+        <p class="lead">사상 최고치 경신 직후 차익실현 매물로 조정. 외국인 매도는 이탈이 아닌 비중 조절 성격.</p>
+        <p><b>역사적 신고가 —</b> 장중 한때 <span class="num">코스피 8,000선 돌파</span>로 사상 최고치 기록. 다만 대형주 중심 이익 실현 매물이 쏟아지며 현재는 조정 국면.</p>
+        <p><b>외국인 매도 해석 —</b> 최근 외국인 투자자 매도세는 한국 시장 <b>이탈이 아닌 단기 급등에 따른 비중 조절</b> 성격이 강하다.</p>
+        <p><b>펀더멘털 견조 —</b> 반도체를 포함한 <mark>수출 성적이 역대급 흑자</mark>를 기록하는 등 우리 경제의 기초 체력은 튼실한 상태.</p>
+      </div>
+    </section>
+
+    <!-- 4. KPI 스트립 -->
+    <div class="kpi-strip">
+      <div class="kpi-head">
+        <div class="sec-num">4</div>
+        <div class="sec-title">환율·원자재·증시 핵심 지표 — 비싼 달러와 불안한 기름값</div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="k">코스피 지수</div>
+          <div class="v coral">8,000<span class="unit">선 돌파</span></div>
+          <div class="s">장중 사상 최고치 기록 후 조정</div>
+        </div>
+        <div class="kpi">
+          <div class="k">원/달러 환율</div>
+          <div class="v">1,500<span class="unit">원대</span></div>
+          <div class="s">1,400원대 안정 전망</div>
+        </div>
+        <div class="kpi">
+          <div class="k">국제유가 (연말 전망)</div>
+          <div class="v down">80<span class="unit">달러+</span></div>
+          <div class="s">전쟁 우려로 높은 수준 유지</div>
+        </div>
+        <div class="kpi">
+          <div class="k">수출 성적</div>
+          <div class="v up">역대급<span class="unit"> 흑자</span></div>
+          <div class="s">반도체 포함, 펀더멘털 견조</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. 전략 -->
+  <div class="strategy">
+    <div class="sec-head">
+      <div class="sec-num">5</div>
+      <div class="sec-title">핵심 인사이트 및 투자 전망</div>
+    </div>
+    <div class="sec-body row">
+      <p><b>이번 주 주목할 점 —</b> AI 대장주 <b>엔비디아의 실적 발표</b>가 예정. 이 결과에 따라 전 세계 기술주들의 방향이 결정될 중요한 한 주. 전문가들은 <b>'주식 &gt; 대체자산 &gt; 채권'</b> 순으로 주식을 가장 유망하게 보며, AI는 단순 유행이 아니라 <b>On-device AI, Agentic AI</b> 등 삶을 바꾸는 큰 흐름이므로 중장기 성장 산업으로 꼽힌다.</p>
+      <p><b>투자자 조언 —</b> 지금은 시장이 <mark>역대 최고점 부근에서 변동성이 커진 시기</mark>. 단기적인 출렁임에 일희일비하기보다는, <b>한국과 미국의 우량 기술주나 실적이 뒷받침되는 기업</b>을 중심으로 긴 호흡에서 접근. 환율은 수출 호조와 외환 당국 모니터링으로 1,400원대 안정 전망이며, 금은 그간 급등으로 당분간 조정 구간을 지날 것으로 예상.</p>
+    </div>
+  </div>
+
+  <!-- 결론 -->
+  <div class="conclusion">
+    <div class="badge">결론</div>
+    <div class="text">지금은 <b>"성장하는 AI 산업의 힘"</b>과 <b>"전쟁 및 물가라는 불안 요소"</b>가 힘겨루기를 하는 시기. 당분간 시장이 흔들릴 수 있지만, 반도체와 AI 산업의 성장세가 여전하므로 너무 불안해하기보다는 차분하게 시장을 지켜볼 때다.</div>
+  </div>
+
+  <!-- 푸터 -->
+  <div class="footer">
+    <div>출처 · KB</div>
+    <div><span class="dot">●</span> KB</div>
+  </div>
+
+</div>
+</body>
+</html>
